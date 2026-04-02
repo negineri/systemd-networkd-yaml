@@ -4,6 +4,7 @@
 package cmd
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/negineri/systemd-networkd-yaml/internal/network"
@@ -31,4 +32,9 @@ func Execute() {
 
 func init() {
 	rootCmd.PersistentFlags().String("dir", network.DefaultDir, "対象ディレクトリ")
+}
+
+// SetVersion はバージョン情報を rootCmd に設定する。main から呼ぶ。
+func SetVersion(version, commit, date string) {
+	rootCmd.Version = fmt.Sprintf("%s (commit: %s, built: %s)", version, commit, date)
 }
