@@ -10,6 +10,9 @@ networkctl-yaml diff [YAMLファイル]
 
 # YAMLファイルを適用 (--syncで元々のファイルを削除してから展開)
 networkctl-yaml apply --sync [YAMLファイル]
+
+# restartを忘れずに
+systemctl restart systemd-networkd
 ```
 
 ## YAMLフォーマット
